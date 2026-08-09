@@ -9,6 +9,8 @@ class Tensor {
         std::vector<float> data;
         std::vector<size_t> shape;
 
+        Tensor() : data(), shape() {}
+
         Tensor(const std::vector<size_t>& shape, float val = 0.0f) {
             this->shape = shape;
 
@@ -25,6 +27,19 @@ class Tensor {
 
         size_t ndim() const {
             return shape.size();
+        }
+
+        std::vector<size_t> unravel_index(size_t i) const {
+            assert(i < size());
+
+            std::vector<size_t> indices(ndim());
+
+            for (size_t d = ndim(); d --> 0;) {
+                indices[d] = i % shape[d];
+                i /= shape[d];
+            }
+
+            return indices;
         }
 
         size_t index(const std::vector<size_t>& indices) const {
